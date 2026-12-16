@@ -1,11 +1,11 @@
 # Contributing
 
-Read the full [CONTRIBUTING.md](https://github.com/Stygian-Tech/the-social-wire/blob/main/CONTRIBUTING.md) and the repository `AGENTS.md` before changing code.
+Read the full [CONTRIBUTING.md](https://tangled.org/samclemente.me/the-social-wire/blob/main/CONTRIBUTING.md) and the repository `AGENTS.md` before changing code.
 
 ## Clone and install
 
 ```bash
-git clone https://github.com/Stygian-Tech/the-social-wire.git
+git clone https://tangled.org/samclemente.me/the-social-wire
 cd the-social-wire
 bun install
 ```
@@ -16,8 +16,8 @@ Never work directly on `main`. If the checkout is already on an issue branch, ke
 
 | Area | Reference |
 |------|-----------|
-| Web | [apps/web/README.md](https://github.com/Stygian-Tech/the-social-wire/blob/main/apps/web/README.md) |
-| Apple | [apps/apple/README.md](https://github.com/Stygian-Tech/the-social-wire/blob/main/apps/apple/README.md) |
+| Web | [apps/web/README.md](https://tangled.org/samclemente.me/the-social-wire/blob/main/apps/web/README.md) |
+| Apple | [apps/apple/README.md](https://tangled.org/samclemente.me/the-social-wire/blob/main/apps/apple/README.md) |
 | AppView | `services/appview` |
 
 The backend is Go AppView with `APP_ENV=dev|prod` and an absolute SQLite path. Use disposable local databases and the required scheduling/draft configuration; never point experiments at hosted data. Native shared Swift code lives in `apps/apple/Packages/ReadStateCore`.
@@ -33,19 +33,14 @@ The backend is Go AppView with `APP_ENV=dev|prod` and an absolute SQLite path. U
 
 See [[Testing]] for commands and CI mapping.
 
-## Wiki source and publishing
+## Documentation Source and Publishing
 
-`docs/wiki/` is the canonical Markdown source. Internal links use
-Lichen-compatible double-bracket wiki-link syntax.
+The technical wiki lives in `docs/wiki/`; the non-technical user guide lives in `docs/user-guide/`. Keep implementation details in the wiki and task-oriented instructions in the user guide. Both use Lichen-compatible double-bracket links within a guide and relative Markdown links between guides.
 
-On `main`, `.github/workflows/publish-wiki.yml` mirrors the directory to the GitHub Wiki. It does **not** publish to Lichen. The public [Lichen wiki](https://lichen.wiki/@samclemente.me/the-social-wire) must currently be updated separately:
+Only explicitly approved public pages are eligible for publishing. `_Sidebar.md` supplies repository navigation; each guide's Home page is its public index. Do not publish every file under `docs/`, internal runbooks, migration evidence, or credentials.
 
-1. Replace Lichen's Home note with `docs/wiki/Home.md`.
-2. Create or update one Lichen note for each other public Markdown file in `docs/wiki/`.
-3. Preserve the page filename/slug so checked-in internal wiki links resolve.
-4. Do not import `_Sidebar.md`; it is GitHub Wiki navigation metadata, while Home is the curated Lichen index.
-5. Verify the Lichen Pages list, links, tables, code fences, and the signed-out view after publishing.
+Production CI publishing, dry-run validation, page identity, and recovery are documented in the [Lichen publishing runbook](https://tangled.org/samclemente.me/the-social-wire/blob/main/docs/runbooks/lichen-publishing.md). Changes must pass validation and test-wiki acceptance before Production publishing is enabled. Preserve existing Lichen history and reconcile manual edits rather than overwriting them.
 
-Edits made only in the GitHub Wiki or Lichen are not mirrored back to the repository and may drift. Make the source change here first.
+Edit repository Markdown first. Lichen and the historical GitHub Wiki do not synchronize changes back to this repository.
 
 Related: [[Monorepo-map]], [[Testing]], [[Deployment-and-environments]].
